@@ -1,0 +1,2 @@
+This is my portfolio page and i want to host it on github pages so ensure it run within the limitations on github pages.
+create sepetate index.html and style.css for clarity keep the code clear and use consistent designs and templates so it can be easily modified and extended in the future.  You can hotlink images from the html

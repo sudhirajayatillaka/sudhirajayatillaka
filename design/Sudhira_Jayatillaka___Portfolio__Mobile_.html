@@ -1,0 +1,575 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sudhira Jayatillaka — Embedded Systems &amp; Robotics Portfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c54b0affb408b9de===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B224D',
+        'on-background': '#FFFFFF',
+        'surface': '#0F2959',
+        'on-surface': '#FFFFFF',
+        'surface-container-low': '#133066',
+        'surface-container': '#183978',
+        'surface-container-high': '#22468B',
+        'on-surface-variant': '#D9E2FF',
+        'primary': '#FFFFFF',
+        'on-primary': '#0B224D',
+        'primary-container': '#1A2F5A',
+        'on-primary-container': '#EEF0FF',
+        'secondary': '#D9E2FF',
+        'on-secondary': '#011944',
+        'outline': '#B2C6FA',
+        'outline-variant': '#4A5D8C',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>
+    .blueprint-grid {
+      background-color: #0B224D;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+      background-attachment: fixed;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background blueprint-grid antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-screen flex flex-col">
+    <!-- Outer Blueprint Drafting Frame -->
+    <div class="flex-1 flex flex-col p-gutter-sm sm:p-gutter-md lg:p-gutter-lg">
+      <div class="flex-1 flex flex-col border border-outline/40 rounded-sm">
+
+        <!-- Sticky Frosted Navigation Header -->
+        <header class="sticky top-0 z-30 bg-surface/75 backdrop-blur-lg border-b border-outline/40">
+          <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+            <a href="#about" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-sm">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary font-mono text-label-sm" data-design-text-token="label-sm">SJ</span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-surface leading-none" data-design-text-token="title-md">Sudhira Jayatillaka</span>
+                <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">CSE // UOM</span>
+              </div>
+            </a>
+
+            <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg">
+              <a href="#about" class="font-mono text-label-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">01. ABOUT</a>
+              <a href="#focus" class="font-mono text-label-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">02. FOCUS</a>
+              <a href="#projects" class="font-mono text-label-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">03. PROJECTS</a>
+              <a href="#contact" class="font-mono text-label-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">04. CONTACT</a>
+            </nav>
+
+            <div class="flex items-center gap-gutter-sm">
+              <!-- COMPONENT: button-secondary -->
+              <a href="https://www.linkedin.com/in/sudhira-jayatillaka-457543283/" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface-container/60 backdrop-blur-md text-on-surface font-label text-label-lg border border-outline/50 hover:bg-surface-container-high/80 hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">badge</span>
+                <span data-design-text-token="label-lg">LinkedIn</span>
+              </a>
+
+              <!-- COMPONENT: button-with-icon -->
+              <a href="https://github.com/sudhirajayatillaka" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg border border-primary hover:bg-secondary transition-transform duration-state-change ease-state-change active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">code</span>
+                <span data-design-text-token="label-lg">GitHub</span>
+              </a>
+
+              <!-- COMPONENT: button-icon -->
+              <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container/60 backdrop-blur-md text-on-surface border border-outline/50 hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span id="mobile-menu-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Collapsible Mobile Navigation Drawer -->
+          <nav id="mobile-nav-drawer" aria-label="Mobile navigation" class="hidden md:hidden border-t border-outline/30 bg-surface-container/85 backdrop-blur-lg px-gutter-md py-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <a href="#about" class="mobile-nav-link font-mono text-label-sm text-on-surface-variant hover:text-on-surface py-gutter-xs" data-design-text-token="label-sm">01. ABOUT</a>
+              <a href="#focus" class="mobile-nav-link font-mono text-label-sm text-on-surface-variant hover:text-on-surface py-gutter-xs" data-design-text-token="label-sm">02. FOCUS</a>
+              <a href="#projects" class="mobile-nav-link font-mono text-label-sm text-on-surface-variant hover:text-on-surface py-gutter-xs" data-design-text-token="label-sm">03. PROJECTS</a>
+              <a href="#contact" class="mobile-nav-link font-mono text-label-sm text-on-surface-variant hover:text-on-surface py-gutter-xs" data-design-text-token="label-sm">04. CONTACT</a>
+              <a href="https://www.linkedin.com/in/sudhira-jayatillaka-457543283/" target="_blank" rel="noopener noreferrer" class="mobile-nav-link inline-flex items-center gap-gutter-xs font-mono text-label-sm text-on-surface pt-gutter-xs border-t border-outline/30" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">badge</span>
+                <span>LINKEDIN PROFILE</span>
+              </a>
+            </div>
+          </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl sm:py-section flex flex-col gap-section">
+
+          <!-- Hero / About Section -->
+          <section id="about" aria-labelledby="hero-heading" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+            <!-- Primary Bio Frosted Panel -->
+            <div class="lg:col-span-8 relative p-gutter-lg sm:p-gutter-xl rounded-lg bg-surface-container/65 backdrop-blur-md border border-outline/50 flex flex-col justify-between gap-gutter-xl">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md border-b border-outline/30">
+                  <!-- COMPONENT: typography-label -->
+                  <span data-component-id="typography-label" data-component-type="typography" data-component-variant="label" data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant uppercase">SHEET 01 // EMBEDDED &amp; ROBOTICS ENGINEERING</span>
+                  <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">REV 1.0</span>
+                </div>
+
+                <!-- COMPONENT: typography-display -->
+                <h1 id="hero-heading" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">Sudhira Jayatillaka</h1>
+
+                <p class="font-title text-title-lg text-on-surface-variant" data-design-text-token="title-lg">
+                  Computer Science &amp; Engineering Undergraduate — University of Moratuwa
+                </p>
+
+                <!-- COMPONENT: typography-body -->
+                <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+                  I’m a Computer Science &amp; Engineering undergraduate at the University of Moratuwa building embedded firmware, IoT hardware, and autonomous robots. From low-power ESP32 sensor networks to mobile-connected systems, I focus on turning hardware prototypes into reliable, real-world tools.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+                <!-- COMPONENT: button-primary -->
+                <a href="#projects" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg border border-primary hover:bg-secondary transition-transform duration-state-change ease-state-change active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                  <span data-design-text-token="label-lg">Explore projects</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+                </a>
+
+                <!-- COMPONENT: button-secondary -->
+                <a href="#contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-surface-container/60 backdrop-blur-md text-on-surface font-label text-label-lg border border-outline/50 hover:bg-surface-container-high/80 hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                  <span data-design-text-token="label-lg">Contact details</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Blueprint Specification Block -->
+            <aside aria-label="Technical specifications" class="lg:col-span-4 p-gutter-lg rounded-lg bg-surface-container/65 backdrop-blur-md border border-outline/50 flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between pb-gutter-sm border-b border-outline/30">
+                  <span class="font-mono text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">TITLE BLOCK // SPEC</span>
+                  <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">architecture</span>
+                </div>
+
+                <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs pb-gutter-sm border-b border-outline/20">
+                    <dt class="font-mono text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">INSTITUTION</dt>
+                    <dd class="font-body text-body-md text-on-surface" data-design-text-token="body-md">University of Moratuwa</dd>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs pb-gutter-sm border-b border-outline/20">
+                    <dt class="font-mono text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">DISCIPLINE</dt>
+                    <dd class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Computer Science &amp; Engineering</dd>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs pb-gutter-sm border-b border-outline/20 lg:border-b">
+                    <dt class="font-mono text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">CORE DOMAINS</dt>
+                    <dd class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Embedded Firmware, IoT, Robotics</dd>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs pb-gutter-sm border-b border-outline/20 lg:border-b-0 lg:pb-0">
+                    <dt class="font-mono text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">HARDWARE TARGETS</dt>
+                    <dd class="font-mono text-mono-md text-on-surface" data-design-text-token="mono-md">ESP32 / STM32 / BLE / Sensors</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="pt-gutter-md border-t border-outline/30 flex items-center justify-between">
+                <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">STATUS: ACTIVE BUILD</span>
+                <span class="font-mono text-label-sm text-on-surface" data-design-text-token="label-sm">SCALE 1:1</span>
+              </div>
+            </aside>
+          </section>
+
+          <!-- Technical Focus Section -->
+          <section id="focus" aria-labelledby="focus-heading" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+            <div class="lg:col-span-4 p-gutter-lg rounded-lg bg-surface-container/60 backdrop-blur-md border border-outline/45 flex flex-col gap-gutter-sm">
+              <span class="font-mono text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">SECTION 02 // CAPABILITIES</span>
+              <h2 id="focus-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+                Engineering Focus
+              </h2>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Bridging low-level microcontroller code with wireless protocols and physical actuation.
+              </p>
+            </div>
+
+            <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+              <!-- COMPONENT: card-elevated -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-container/65 backdrop-blur-md border border-outline/45 text-on-surface">
+                <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-title-lg text-on-surface" aria-hidden="true">memory</span>
+                    <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Embedded Firmware &amp; Microcontrollers</h3>
+                  </div>
+                  <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">SPEC // 01</span>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Writing deterministic C/C++ firmware, power-optimized sleep cycles, and peripheral drivers for ESP32 and microcontroller-based hardware.
+                </p>
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <!-- COMPONENT: chip-with-icon -->
+                  <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container/60 backdrop-blur-md text-on-surface-variant font-mono text-label-sm border border-outline/40">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">developer_board</span>
+                    <span data-design-text-token="label-sm">ESP32</span>
+                  </span>
+                  <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container/60 backdrop-blur-md text-on-surface-variant font-mono text-label-sm border border-outline/40">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">terminal</span>
+                    <span data-design-text-token="label-sm">C / C++</span>
+                  </span>
+                  <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container/60 backdrop-blur-md text-on-surface-variant font-mono text-label-sm border border-outline/40">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">bolt</span>
+                    <span data-design-text-token="label-sm">LOW POWER</span>
+                  </span>
+                </div>
+              </article>
+
+              <!-- COMPONENT: card-elevated -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-container/65 backdrop-blur-md border border-outline/45 text-on-surface">
+                <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-title-lg text-on-surface" aria-hidden="true">sensors</span>
+                    <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">IoT Sensor Networks &amp; Mobile Control</h3>
+                  </div>
+                  <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">SPEC // 02</span>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Connecting field sensors and camera triggers to mobile interfaces over Wi-Fi and Bluetooth for reliable remote telemetry and actuation.
+                </p>
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container/60 backdrop-blur-md text-on-surface-variant font-mono text-label-sm border border-outline/40">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">wifi</span>
+                    <span data-design-text-token="label-sm">WI-FI / BLE</span>
+                  </span>
+                  <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container/60 backdrop-blur-md text-on-surface-variant font-mono text-label-sm border border-outline/40">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">smartphone</span>
+                    <span data-design-text-token="label-sm">MOBILE SYNC</span>
+                  </span>
+                </div>
+              </article>
+
+              <!-- COMPONENT: card-elevated -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-container/65 backdrop-blur-md border border-outline/45 text-on-surface">
+                <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-title-lg text-on-surface" aria-hidden="true">precision_manufacturing</span>
+                    <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Autonomous Robotics &amp; Prototyping</h3>
+                  </div>
+                  <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">SPEC // 03</span>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Integrating sensor feedback loops, motor control, and custom enclosures to take hardware prototypes from benchtop tests to field deployment.
+                </p>
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container/60 backdrop-blur-md text-on-surface-variant font-mono text-label-sm border border-outline/40">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">smart_toy</span>
+                    <span data-design-text-token="label-sm">ROBOTICS</span>
+                  </span>
+                  <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container/60 backdrop-blur-md text-on-surface-variant font-mono text-label-sm border border-outline/40">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">build</span>
+                    <span data-design-text-token="label-sm">PROTOTYPING</span>
+                  </span>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Projects Showcase Section (Data-Driven Reusable Template) -->
+          <section id="projects" aria-labelledby="projects-heading" class="flex flex-col gap-gutter-lg">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md p-gutter-lg rounded-lg bg-surface-container/60 backdrop-blur-md border border-outline/45">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">SECTION 03 // REPOSITORY INDEX</span>
+                <h2 id="projects-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+                  Featured Projects
+                </h2>
+              </div>
+
+              <!-- Filter Chips -->
+              <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter projects by category">
+                <!-- COMPONENT: chip-filter-selected -->
+                <button type="button" data-filter="all" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" class="project-filter-btn inline-flex items-center px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-mono text-label-sm border border-primary transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm">ALL (2)</span>
+                </button>
+                <!-- COMPONENT: chip-action -->
+                <button type="button" data-filter="iot" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="project-filter-btn inline-flex items-center px-gutter-md py-gutter-xs rounded bg-surface-container/60 backdrop-blur-md text-on-surface font-mono text-label-sm border border-outline/45 hover:border-primary transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm">IOT &amp; EMBEDDED</span>
+                </button>
+                <!-- COMPONENT: chip-action -->
+                <button type="button" data-filter="mobile" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="project-filter-btn inline-flex items-center px-gutter-md py-gutter-xs rounded bg-surface-container/60 backdrop-blur-md text-on-surface font-mono text-label-sm border border-outline/45 hover:border-primary transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm">MOBILE &amp; HARDWARE</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Rendered Project Cards Grid -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch"></div>
+
+            <!-- Reusable Project Card Template (Clone target for JS renderer) -->
+            <template id="project-card-template">
+              <!-- COMPONENT: card-action -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-lg p-gutter-lg rounded-lg bg-surface-container/70 backdrop-blur-md border border-outline/50 text-on-surface hover:border-primary transition-colors duration-state-change ease-state-change">
+                <div class="flex flex-col gap-gutter-md">
+                  <header class="flex items-start justify-between gap-gutter-md">
+                    <div class="flex flex-col gap-gutter-xs">
+                      <span class="js-project-code font-mono text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm"></span>
+                      <h3 class="js-project-title font-title text-title-lg text-on-surface" data-design-text-token="title-lg"></h3>
+                    </div>
+                    <span class="js-project-icon material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true"></span>
+                  </header>
+
+                  <div>
+                    <p class="js-project-desc font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md"></p>
+                  </div>
+
+                  <div class="js-project-tags flex flex-wrap items-center gap-gutter-xs"></div>
+                </div>
+
+                <footer class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-outline/30">
+                  <span class="js-project-repo font-mono text-mono-md text-on-surface-variant" data-design-text-token="mono-md"></span>
+                  <a href="#" target="_blank" rel="noopener noreferrer" class="js-project-link inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-secondary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                    <span data-design-text-token="label-lg">View repository</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+                  </a>
+                </footer>
+              </article>
+            </template>
+          </section>
+
+          <!-- Contact & Blueprint Title-Block Footer -->
+          <section id="contact" aria-labelledby="contact-heading" class="p-gutter-lg sm:p-gutter-xl rounded-lg bg-surface-container/70 backdrop-blur-md border border-outline/50 flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">SECTION 04 // CONNECT</span>
+              <h2 id="contact-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                Open for hardware, firmware &amp; robotics collaborations
+              </h2>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Explore source code on GitHub or connect with me on LinkedIn.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <!-- COMPONENT: button-with-icon -->
+              <a href="https://github.com/sudhirajayatillaka" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg border border-primary hover:bg-secondary transition-transform duration-state-change ease-state-change active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">code</span>
+                <span data-design-text-token="label-lg">Visit GitHub profile</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="https://www.linkedin.com/in/sudhira-jayatillaka-457543283/" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-surface-container/60 backdrop-blur-md text-on-surface font-label text-label-lg border border-outline/50 hover:bg-surface-container-high/80 hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">badge</span>
+                <span data-design-text-token="label-lg">Connect on LinkedIn</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <button id="copy-github-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-surface-container/60 backdrop-blur-md text-on-surface font-label text-label-lg border border-outline/50 hover:bg-surface-container-high/80 hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+                <span id="copy-github-label" data-design-text-token="label-lg">Copy GitHub URL</span>
+              </button>
+            </div>
+          </section>
+
+        </main>
+
+        <!-- Bottom Blueprint Footer -->
+        <footer class="bg-surface/75 backdrop-blur-lg border-t border-outline/40">
+          <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
+            <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+              SUDHIRA JAYATILLAKA // UNIVERSITY OF MORATUWA
+            </span>
+            <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+              DEPLOYED VIA GITHUB PAGES
+            </span>
+          </div>
+        </footer>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * REUSABLE PROJECT TEMPLATE DATA
+     * To add a new project in the future, append an object to this array:
+     * {
+     *   code: "PRJ-03 // ROBOTICS",
+     *   title: "Project Name",
+     *   category: "iot" | "mobile",
+     *   icon: "smart_toy", // Material Symbols Outlined name
+     *   description: "Concise description of what the project builds and solves.",
+     *   repoLabel: "username/repo-name",
+     *   repoUrl: "https://github.com/username/repo-name",
+     *   tags: ["ESP32", "C++", "MQTT"]
+     * }
+     */
+    const PROJECTS = [
+      {
+        code: "PRJ-01 // IOT & EMBEDDED",
+        title: "Soil Moisture Telemetry",
+        category: "iot",
+        icon: "sensors",
+        description: "Low-power sensor node and embedded telemetry system for measuring and tracking soil moisture levels in real time.",
+        repoLabel: "MorAura/Soil-Moisture",
+        repoUrl: "https://github.com/MorAura/Soil-Moisture",
+        tags: ["ESP32", "IOT", "FIRMWARE"]
+      },
+      {
+        code: "PRJ-02 // MOBILE & HARDWARE",
+        title: "RemoteShutter",
+        category: "mobile",
+        icon: "photo_camera",
+        description: "Mobile-connected remote camera shutter controller enabling reliable wireless trigger capture from a companion device.",
+        repoLabel: "sudhirajayatillaka/RemoteShutter",
+        repoUrl: "https://github.com/sudhirajayatillaka/RemoteShutter",
+        tags: ["WIRELESS", "MOBILE", "HARDWARE"]
+      }
+    ];
+
+    const projectsGrid = document.getElementById("projects-grid");
+    const projectTemplate = document.getElementById("project-card-template");
+    const filterButtons = document.querySelectorAll(".project-filter-btn");
+
+    function renderProjects(activeFilter) {
+      if (!projectsGrid || !projectTemplate) return;
+      projectsGrid.innerHTML = "";
+
+      const filtered = activeFilter === "all"
+        ? PROJECTS
+        : PROJECTS.filter((p) => p.category === activeFilter);
+
+      filtered.forEach((project) => {
+        const clone = projectTemplate.content.cloneNode(true);
+        clone.querySelector(".js-project-code").textContent = project.code;
+        clone.querySelector(".js-project-title").textContent = project.title;
+        clone.querySelector(".js-project-icon").textContent = project.icon;
+        clone.querySelector(".js-project-desc").textContent = project.description;
+        clone.querySelector(".js-project-repo").textContent = project.repoLabel;
+        clone.querySelector(".js-project-link").setAttribute("href", project.repoUrl);
+
+        const tagsContainer = clone.querySelector(".js-project-tags");
+        project.tags.forEach((tag) => {
+          const badge = document.createElement("span");
+          badge.className = "inline-flex items-center px-gutter-sm py-gutter-xs rounded bg-surface-container/60 text-on-surface-variant font-mono text-label-sm border border-outline/40";
+          badge.setAttribute("data-design-text-token", "label-sm");
+          badge.textContent = tag;
+          tagsContainer.appendChild(badge);
+        });
+
+        projectsGrid.appendChild(clone);
+      });
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.getAttribute("data-filter") || "all";
+        filterButtons.forEach((other) => {
+          const isSelected = other === btn;
+          other.setAttribute("aria-pressed", isSelected ? "true" : "false");
+          if (isSelected) {
+            other.classList.remove("bg-surface-container/60", "backdrop-blur-md", "text-on-surface", "border-outline/45", "hover:border-primary");
+            other.classList.add("bg-primary", "text-on-primary", "border-primary");
+          } else {
+            other.classList.remove("bg-primary", "text-on-primary", "border-primary");
+            other.classList.add("bg-surface-container/60", "backdrop-blur-md", "text-on-surface", "border-outline/45", "hover:border-primary");
+          }
+        });
+        renderProjects(filter);
+      });
+    });
+
+    const copyBtn = document.getElementById("copy-github-btn");
+    const copyLabel = document.getElementById("copy-github-label");
+    if (copyBtn && copyLabel) {
+      copyBtn.addEventListener("click", () => {
+        const url = "https://github.com/sudhirajayatillaka";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).catch(() => {});
+        }
+        copyLabel.textContent = "Copied URL";
+        setTimeout(() => {
+          copyLabel.textContent = "Copy GitHub URL";
+        }, 1800);
+      });
+    }
+
+    const mobileMenuToggle = document.getElementById("mobile-menu-toggle");
+    const mobileNavDrawer = document.getElementById("mobile-nav-drawer");
+    const mobileMenuIcon = document.getElementById("mobile-menu-icon");
+    if (mobileMenuToggle && mobileNavDrawer) {
+      mobileMenuToggle.addEventListener("click", () => {
+        const isHidden = mobileNavDrawer.classList.toggle("hidden");
+        mobileMenuToggle.setAttribute("aria-expanded", isHidden ? "false" : "true");
+        if (mobileMenuIcon) {
+          mobileMenuIcon.textContent = isHidden ? "menu" : "close";
+        }
+      });
+      document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileNavDrawer.classList.add("hidden");
+          mobileMenuToggle.setAttribute("aria-expanded", "false");
+          if (mobileMenuIcon) mobileMenuIcon.textContent = "menu";
+        });
+      });
+    }
+
+    renderProjects("all");
+  </script>
+
+
+</body></html>
